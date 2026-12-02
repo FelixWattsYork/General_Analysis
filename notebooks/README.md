@@ -109,6 +109,17 @@ No GK data: Gaussian-Hermite fits and similar.
 | [gs2_projection_error_vs_width_per_nbasis](linear/KBM/tglf_gftm_resolution/kbm_database/gs2_projection_error_vs_width_per_nbasis.ipynb) | GS2 KBM fields projected onto the TGLF/GFTM Hermite basis: NBASIS needed against WIDTH, the fixed-width rule, and its check against the codes | basis_resolution_rule |
 | [tglf_gftm_within_tolerance_fraction_vs_width_per_nbasis_projected](linear/KBM/tglf_gftm_resolution/kbm_database/tglf_gftm_within_tolerance_fraction_vs_width_per_nbasis_projected.ipynb) | GS2 KBM fields projected onto the TGLF/GFTM Hermite basis: NBASIS needed against WIDTH, the fixed-width rule, and its check against the codes | basis_resolution_rule |
 
+## linear/KBM/tglf_gftm_resolution/kbm_hornsby
+
+**Argument step: fixed width against NBASIS**, on the `kbm_hornsby` databases (M1 so far): GS2 cube of samples $\times$ $k_y$,
+KBM points chosen by `mode_classification.classify`, the 27-point log WIDTH grid.
+
+| notebook | shows | Fusion_PhD results |
+|---|---|---|
+| [phi_apar_extent_ratio_and_gamma_error_and_changed_mode_fraction_and_no_ion_mode_fraction_vs_width_per_filter](linear/KBM/tglf_gftm_resolution/kbm_hornsby/phi_apar_extent_ratio_and_gamma_error_and_changed_mode_fraction_and_no_ion_mode_fraction_vs_width_per_filter.ipynb) | φ, A∥ extent ratio, γ error, changed-mode and no-ion-mode fractions vs WIDTH, per FILTER (TGLF, GFTM; M1 kbm_hornsby) | kbm_hornsby_fixed_width_nbasis |
+| [extent_error_and_gamma_error_and_omega_error_and_no_ion_mode_fraction_vs_width_per_nbasis](linear/KBM/tglf_gftm_resolution/kbm_hornsby/extent_error_and_gamma_error_and_omega_error_and_no_ion_mode_fraction_vs_width_per_nbasis.ipynb) | Extent, γ, ω errors and no-ion-mode fraction vs WIDTH, per NBASIS (TGLF, GFTM; M1 kbm_hornsby) | kbm_hornsby_fixed_width_nbasis |
+| [extent_error_and_gamma_error_and_omega_error_and_no_ion_mode_fraction_and_run_time_vs_nbasis](linear/KBM/tglf_gftm_resolution/kbm_hornsby/extent_error_and_gamma_error_and_omega_error_and_no_ion_mode_fraction_and_run_time_vs_nbasis.ipynb) | Extent, γ, ω errors, no-ion-mode fraction and run time vs NBASIS, per WIDTH (TGLF, GFTM; M1 kbm_hornsby) | kbm_hornsby_fixed_width_nbasis |
+
 ## linear/KBM/extent/definition_single_kbm
 
 **Argument step: pyro's extent**, its definition and one KBM.
