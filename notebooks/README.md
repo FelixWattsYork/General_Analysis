@@ -106,6 +106,7 @@ No GK data: Gaussian-Hermite fits and similar.
 | [gs2_gaussian_sigma_vs_extent_per_database](linear/KBM/tglf_gftm_resolution/kbm_database/gs2_gaussian_sigma_vs_extent_per_database.ipynb) | GS2 KBM fields projected onto the TGLF/GFTM Hermite basis: NBASIS needed against WIDTH, the fixed-width rule, and its check against the codes | basis_resolution_rule |
 | [gs2_projection_error_vs_width_per_nbasis](linear/KBM/tglf_gftm_resolution/kbm_database/gs2_projection_error_vs_width_per_nbasis.ipynb) | GS2 KBM fields projected onto the TGLF/GFTM Hermite basis: NBASIS needed against WIDTH, the fixed-width rule, and its check against the codes | basis_resolution_rule |
 | [tglf_gftm_within_tolerance_fraction_vs_width_per_nbasis_projected](linear/KBM/tglf_gftm_resolution/kbm_database/tglf_gftm_within_tolerance_fraction_vs_width_per_nbasis_projected.ipynb) | GS2 KBM fields projected onto the TGLF/GFTM Hermite basis: NBASIS needed against WIDTH, the fixed-width rule, and its check against the codes | basis_resolution_rule |
+| [gs2_phi_and_apar_eigenfunction_vs_theta_per_case](linear/KBM/tglf_gftm_resolution/kbm_database/gs2_phi_and_apar_eigenfunction_vs_theta_per_case.ipynb) | GS2 $\phi$ and $A_\parallel$ (real and imaginary parts) against $\theta$ at $k_y = 0.2$ for the S1, M1_A1, R4 and R3 reference cases | TGLF_GFTM_KBM_PAPER |
 
 ## linear/KBM/extent/definition_single_kbm
 
