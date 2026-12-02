@@ -44,7 +44,7 @@ def _species_profiles(source, species):
 
 
 def classify_modes(source, t_bal=T_BAL, t_tear=T_TEAR, chi_kbm=CHI_KBM):
-    """source.gk_output with a 'mode_type' field added: 'KBM', 'MTM' or 'neither' for every mode.
+    """source.gk_output with a 'mode_type' field added: 'KBM', 'MTM' or 'neither' for every mode (and 'chi_ratio' when used).
 
     source: a Pyro, PyroScan or PyroHypercube with gk_output loaded. Scans need 'tearing_parameter' in their output
     (load_gk_output(load_tearing_parameter=True)); a single Pyro's T is computed here from its apar.
@@ -73,6 +73,7 @@ def classify_modes(source, t_bal=T_BAL, t_tear=T_TEAR, chi_kbm=CHI_KBM):
             chi_i = (conductive.drop_sel(species="electron").sum("species", skipna=False)
                      / weight.drop_sel(species="electron").sum("species", skipna=False))
             chi_ratio = chi_e / chi_i
+        data["chi_ratio"] = chi_ratio
         is_kbm = is_kbm & (chi_kbm[0] < chi_ratio) & (chi_ratio < chi_kbm[1])
     is_mtm = (omega < 0) & (tearing > t_tear)
 
