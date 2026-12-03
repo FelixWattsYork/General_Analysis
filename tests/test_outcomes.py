@@ -74,7 +74,7 @@ def test_gs2_layouts(tmp_path, per_sample_ky):
 
 def test_gftm_modes_in_gs2_reference_units(tmp_path):
     reference = oc.load(write_cube(tmp_path / "gs2", "GS2"))
-    table = oc.outcomes(oc.load(write_cube(tmp_path / "gftm", "GFTM", modes=2), reference=reference))
+    table = oc.outcomes(oc.load(write_cube(tmp_path / "gftm", "GFTM", modes=2), reference=reference.base_pyro))
     assert table["mode_type"].isel(mode=0).values.ravel().tolist() == EXPECTED
     assert table["dominant_mode"].values.ravel().tolist() == [0, 0, 1, 0]  # sample 2: -0.05 > -0.1
     np.testing.assert_allclose(table["growth_rate"].isel(mode=0).values.ravel(), GAMMA / np.sqrt(2))
