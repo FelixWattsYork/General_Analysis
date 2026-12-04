@@ -20,12 +20,13 @@ OUTCOMES = ("growth_rate", "growth_rate_tolerance", "mode_frequency", "mode_freq
             "apar_even_fraction", "phi_even_fraction", "chi_ratio", "extent", "gaussian_width")
 
 
-def load(cube_dir, reference=None):
+def load(cube_dir, reference=None, chunks=None):
     """PyroHypercube of a cube directory (pyroscan.json beside pyroscan.nc or a legacy cube.nc), output in GS2 units.
 
     GS2 units are the reference GS2 deck's own convention (gk_input.norm_convention, as GyroRun units: gs2).
     reference: the GS2 deck (a Pyro) whose units to use, for another code's scan: the GS2 scan's base_pyro, or the GS2
     template its decks were converted from when the GS2 scan is not there; None for the GS2 scan itself.
+    chunks: dask chunks, to read a cube larger than memory lazily (pyro load_gk_output), e.g. one numerics point each.
     Another code's output is read in pyrokinetics units, which name the same physical references in every code,
     and converted with the reference's norms: its decks were written from the same GS2 cases.
     """
@@ -35,10 +36,11 @@ def load(cube_dir, reference=None):
     gs2_pyro = reference or scan.base_pyro
     convention = gs2_pyro.gk_input.norm_convention
     if reference is None:
-        scan.load_gk_output(netcdf_file=netcdf_file, output_convention=convention, load_tearing_parameter=True)
+        scan.load_gk_output(netcdf_file=netcdf_file, output_convention=convention, load_tearing_parameter=True,
+                            chunks=chunks)
     else:
         convention = getattr(gs2_pyro.norms, convention)
-        scan.load_gk_output(netcdf_file=netcdf_file, load_tearing_parameter=True)
+        scan.load_gk_output(netcdf_file=netcdf_file, load_tearing_parameter=True, chunks=chunks)
         scan.gk_output._norms = gs2_pyro.norms
         scan.gk_output.to(convention, convention.context)
     return scan
