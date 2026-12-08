@@ -84,9 +84,9 @@ def test_gftm_modes_in_gs2_reference_units(tmp_path):
 def test_species_profiles_sample_by_ky_grid():
     """A hypercube with a ky grid axis beside sample (the GS2 kbm_new_format layout): one sample_pyro per (sample, ky)."""
     from general_analysis.mode_classification import _species_profiles
+    from pyrokinetics import PyroScan
     pyro = Pyro(gk_file=template_dir / "input.gs2")
-    scan = PyroHypercube(pyro, parameter_dict={"shat": [0.5, 0.8, 1.1], "ky": [0.1, 0.2]},
-                         joint_axes={"sample": ["shat"]}, sample_names=["s0", "s1", "s2"])
+    scan = PyroScan(pyro, cube={"shat": [0.5, 0.8, 1.1]}, grid={"ky": [0.1, 0.2]})
     scan.load_default_parameter_keys()
     scan.add_parameter_key("shat", "local_geometry", ["shat"])
     species = list(pyro.local_species.names)
