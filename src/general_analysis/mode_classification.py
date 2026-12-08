@@ -36,7 +36,11 @@ def _species_profiles(source, species):
         pyros, dims, shape = [source], (), ()
     else:  # PyroScan / PyroHypercube: sample_pyro applies each run's parameters and derived settings; empty output = no slicing
         layout = source.output_layout()
-        pyros, dims, shape = (source.sample_pyro(i, gk_output=xr.Dataset()) for i in range(len(source.pyro_dict))), layout.dims, layout.shape
+        dims, shape = layout.dims, layout.shape
+        runs = [dict(zip(dims, index)) for index in np.ndindex(*shape)]  # C order = sample_pyro's flat position
+        # a hypercube with grid axes besides sample (sample x ky) takes one index per axis, else the flat position
+        pyros = (source.sample_pyro(run.pop("sample"), gk_output=xr.Dataset(), **run) if "sample" in run and len(run) > 1
+                 else source.sample_pyro(i, gk_output=xr.Dataset()) for i, run in enumerate(runs))
     values = np.array([[[float(getattr(pyro.local_species[name], key).m) for name in species]
                         for key in ("temp", "dens", "inverse_lt")] for pyro in pyros])
     values = values.reshape(*shape, 3, len(species))

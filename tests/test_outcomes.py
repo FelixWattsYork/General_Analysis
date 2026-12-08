@@ -79,3 +79,17 @@ def test_gftm_modes_in_gs2_reference_units(tmp_path):
     assert table["dominant_mode"].values.ravel().tolist() == [0, 0, 1, 0]  # sample 2: -0.05 > -0.1
     np.testing.assert_allclose(table["growth_rate"].isel(mode=0).values.ravel(), GAMMA / np.sqrt(2))
     np.testing.assert_allclose(table["ky"].values, reference.gk_output.data["ky"].values)
+
+
+def test_species_profiles_sample_by_ky_grid():
+    """A hypercube with a ky grid axis beside sample (the GS2 kbm_new_format layout): one sample_pyro per (sample, ky)."""
+    from general_analysis.mode_classification import _species_profiles
+    pyro = Pyro(gk_file=template_dir / "input.gs2")
+    scan = PyroHypercube(pyro, parameter_dict={"shat": [0.5, 0.8, 1.1], "ky": [0.1, 0.2]},
+                         joint_axes={"sample": ["shat"]}, sample_names=["s0", "s1", "s2"])
+    scan.load_default_parameter_keys()
+    scan.add_parameter_key("shat", "local_geometry", ["shat"])
+    species = list(pyro.local_species.names)
+    temp, _, _ = _species_profiles(scan, species)
+    assert temp.dims == ("sample", "ky", "species") and temp.shape == (3, 2, len(species))
+    assert np.allclose(temp.values, [float(pyro.local_species[name].temp.m) for name in species])
