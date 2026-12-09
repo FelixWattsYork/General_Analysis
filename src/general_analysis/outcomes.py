@@ -8,14 +8,18 @@ code's output in the GS2 reference's units, and the outcome labels (KBM / MTM / 
 """
 from pathlib import Path
 
+import numpy as np
 import xarray as xr
 from pyrokinetics import PyroHypercube
 from pyrokinetics.diagnostics.extent import Extent
+from pyrokinetics.diagnostics.field_line import FieldLine
 
 from general_analysis import mode_classification as mc
 
 LABELS = ("KBM", "MTM", "none", "stable")
 EXTENT_FRACTION = 0.95  # Extent's default: the theta width holding 95% of |eigenfunction|^2
+BASIS_EXTENT = ("Extent of |eigenfunction|^2 (extent_fraction of its integral) in the basis angle theta_b = "
+                "2 pi l_par/L_turn of each sample's geometry (pyrokinetics FieldLine.compute_basis_angle), radians")
 OUTCOMES = ("growth_rate", "growth_rate_tolerance", "mode_frequency", "mode_frequency_tolerance", "tearing_parameter",
             "apar_even_fraction", "phi_even_fraction", "chi_ratio", "extent", "gaussian_width")
 
@@ -60,7 +64,28 @@ def outcomes(scan):
     mc.classify_modes(scan)
     Extent(scan.gk_output, fraction=EXTENT_FRACTION)
     data = scan.gk_output.data
+
+    # the same extent in theta_b, TGLF/GFTM's Hermite coordinate; theta_b depends on geometry, so on the scan point
+    axes = [name for name, _ in scan.axes()]
+    points = [name for name in axes if name in data.dims and name != "ky"]
+    theta = data["run_theta"] if "run_theta" in data.coords else data["theta"]
+    theta = theta.reset_coords(drop=True).broadcast_like(data[points + ["theta"]]).transpose(*points, "theta")
+    values = np.asarray(getattr(theta.data, "magnitude", theta.data), dtype=float)
+    basis_angle = np.empty(values.shape)
+    for point in np.ndindex(values.shape[:-1]):
+        index = {name: 0 for name in axes} | dict(zip(points, point))
+        if "sample" in scan.joint_axes and len(axes) > 1:
+            pyro = scan.sample_pyro(index.pop("sample"), gk_output=xr.Dataset(), **index)
+        else:
+            flat = np.ravel_multi_index([index[name] for name in axes], [scan.axis_length(name) for name in axes])
+            pyro = scan.sample_pyro(flat, gk_output=xr.Dataset())
+        basis_angle[point] = FieldLine(pyro).compute_basis_angle(values[point])
+    power = data["eigenfunctions_squared"] if "eigenfunctions_squared" in data else abs(data["eigenfunctions"]) ** 2
+    power = power.assign_coords(run_theta=(points + ["theta"], basis_angle))
+    extent_basis_angle = Extent._compute(power, EXTENT_FRACTION)[0].reset_coords(drop=True)
+
     table = data[[name for name in OUTCOMES if name in data]].pint.dequantify()
+    table["extent_basis_angle"] = extent_basis_angle.assign_attrs(units="radian", long_name=BASIS_EXTENT)
     table["mode_type"] = data["mode_type"]
     table["mode_type"] = mode_type(table)
     if "kx" in table.dims:
@@ -68,7 +93,7 @@ def outcomes(scan):
     if "mode" in table.dims:  # argmax of growth_rate, never mode 0 (CLAUDE.md); all-NaN runs get -1
         unstable = table["growth_rate"].fillna(-float("inf"))
         table["dominant_mode"] = unstable.argmax("mode").where(table["growth_rate"].notnull().any("mode"), -1)
-    table.attrs = {"extent_fraction": EXTENT_FRACTION, "mode_type_labels": " / ".join(LABELS),
+    table.attrs = {"extent_fraction": EXTENT_FRACTION, "extent_basis_angle": BASIS_EXTENT, "mode_type_labels": " / ".join(LABELS),
                    "T_BAL": mc.T_BAL, "T_TEAR": mc.T_TEAR, "CHI_KBM": list(mc.CHI_KBM),
                    "mode_frequency_sign": "pyrokinetics: > 0 ion direction, < 0 electron direction"}
     return table
