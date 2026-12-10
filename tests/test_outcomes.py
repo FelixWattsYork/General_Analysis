@@ -70,6 +70,7 @@ def test_gs2_layouts(tmp_path, per_sample_ky):
     np.testing.assert_allclose(table["growth_rate"].values.ravel(), GAMMA / np.sqrt(2))
     assert "vref_most_probable" in table["growth_rate"].attrs["units"]
     assert table["extent"].sizes["field"] == 2 and np.isfinite(table["extent"]).all()
+    assert table["extent_basis_angle"].dims == table["extent"].dims and np.isfinite(table["extent_basis_angle"]).all()
 
 
 def test_gftm_modes_in_gs2_reference_units(tmp_path):
