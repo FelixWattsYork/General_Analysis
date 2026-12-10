@@ -282,5 +282,7 @@ The KBM population and $\gamma$ parity against GS2.
 | notebook | shows | Fusion_PhD results |
 |---|---|---|
 | [tglf_gene_heat_flux_vs_exb_shear_and_gamma_vs_ky_and_heat_flux_vs_time](nonlinear/tglf_gene_heat_flux_vs_exb_shear_and_gamma_vs_ky_and_heat_flux_vs_time.ipynb) | User's nonlinear plotting (machine-specific data path) | - |
+| [TGLF_GFTM_GS2_BETA_PRIME_SCAN](linear/general/plotting/TGLF_GFTM_GS2_BETA_PRIME_SCAN.ipynb) | γ and ω vs β per ky, hi-res GS2 (`parameter_scan_GS2_hires`) against TGLF/GFTM default, gridded `scan_beta_kbmnum`; mode type from `classify_modes` (Fusion_PhD-ieye) | gs2_reference_scans_kbmnum |
+| [TGLF_GFTM_GS2_Q_SHAT_SCAN](linear/general/plotting/TGLF_GFTM_GS2_Q_SHAT_SCAN.ipynb) | γ and ω vs q and ŝ per ky, SPR-045 only, hi-res GS2 against TGLF/GFTM default, gridded `scan_{q,shat}_kbmnum` (Fusion_PhD-ieye) | gs2_reference_scans_kbmnum |
 
 `_templates/` holds the starter notebook and `examples/` a worked example.
