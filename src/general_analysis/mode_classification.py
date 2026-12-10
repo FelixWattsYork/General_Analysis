@@ -36,7 +36,11 @@ def _species_profiles(source, species):
         pyros, dims, shape = [source], (), ()
     else:  # PyroScan / PyroHypercube: sample_pyro applies each run's parameters and derived settings; empty output = no slicing
         layout = source.output_layout()
-        pyros, dims, shape = (source.sample_pyro(i, gk_output=xr.Dataset()) for i in range(len(source.pyro_dict))), layout.dims, layout.shape
+        dims, shape = layout.dims, layout.shape
+        runs = [dict(zip(dims, index)) for index in np.ndindex(*shape)]  # C order = sample_pyro's flat position
+        # a hypercube with grid axes besides sample (sample x ky) takes one index per axis, else the flat position
+        pyros = (source.sample_pyro(run.pop("sample"), gk_output=xr.Dataset(), **run) if "sample" in run and len(run) > 1
+                 else source.sample_pyro(i, gk_output=xr.Dataset()) for i, run in enumerate(runs))
     values = np.array([[[float(getattr(pyro.local_species[name], key).m) for name in species]
                         for key in ("temp", "dens", "inverse_lt")] for pyro in pyros])
     values = values.reshape(*shape, 3, len(species))
@@ -44,7 +48,7 @@ def _species_profiles(source, species):
 
 
 def classify_modes(source, t_bal=T_BAL, t_tear=T_TEAR, chi_kbm=CHI_KBM):
-    """source.gk_output with a 'mode_type' field added: 'KBM', 'MTM' or 'neither' for every mode.
+    """source.gk_output with a 'mode_type' field added: 'KBM', 'MTM' or 'neither' for every mode (and 'chi_ratio' when used).
 
     source: a Pyro, PyroScan or PyroHypercube with gk_output loaded. Scans need 'tearing_parameter' in their output
     (load_gk_output(load_tearing_parameter=True)); a single Pyro's T is computed here from its apar.
@@ -73,6 +77,7 @@ def classify_modes(source, t_bal=T_BAL, t_tear=T_TEAR, chi_kbm=CHI_KBM):
             chi_i = (conductive.drop_sel(species="electron").sum("species", skipna=False)
                      / weight.drop_sel(species="electron").sum("species", skipna=False))
             chi_ratio = chi_e / chi_i
+        data["chi_ratio"] = chi_ratio
         is_kbm = is_kbm & (chi_kbm[0] < chi_ratio) & (chi_ratio < chi_kbm[1])
     is_mtm = (omega < 0) & (tearing > t_tear)
 
