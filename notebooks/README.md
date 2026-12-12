@@ -269,6 +269,12 @@ The KBM population and $\gamma$ parity against GS2.
 | [gftm_over_gs2_bpar_amplitude_ratio_and_apar_amplitude_ratio_vs_ky_per_width_r4](linear/general/plotting/gftm_over_gs2_bpar_amplitude_ratio_and_apar_amplitude_ratio_vs_ky_per_width_r4.ipynb) | $\beta$ stabilisation and mode type, GFTM and TGLF vs GS2 | beta_stabilisation_f05 |
 | [tglf_gftm_gs2_gamma_and_omega_vs_q_and_vs_shat_per_settings_s1_3](linear/general/plotting/tglf_gftm_gs2_gamma_and_omega_vs_q_and_vs_shat_per_settings_s1_3.ipynb) | $\beta$ stabilisation and mode type, GFTM and TGLF vs GS2 | beta_stabilisation_f05 |
 
+## linear/general/flux_sensitivity
+
+| notebook | shows | Fusion_PhD results |
+|---|---|---|
+| [flux_attribution](linear/general/flux_sensitivity/flux_attribution.ipynb) | MG saturation rule on the GS2 $\beta$ scans: Shapley split of $\ln(Q_{\rm code}/Q_{\rm GS2})$ into $\gamma$, field amplitude and extent for GFTM/TGLF arms, by case, $\beta$ and GS2 mode type; TGLF SAT vs MG (qp5.52) | flux_metric_sensitivity |
+
 ## nonlinear
 
 | notebook | shows | Fusion_PhD results |
