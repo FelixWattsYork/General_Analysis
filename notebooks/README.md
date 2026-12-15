@@ -166,6 +166,7 @@ The KBM population and $\gamma$ parity against GS2.
 | [tglf_gftm_gamma_vs_gs2_gamma_per_settings](linear/KBM/database/tglf_gftm_gamma_vs_gs2_gamma_per_settings.ipynb) | Growth-rate parity, FILTER=0.5 GFTM arms vs GS2 | kbm_hypercube_gamma_parity_f05 |
 | [gftm_gamma_vs_tglf_gamma_per_settings](linear/KBM/database/gftm_gamma_vs_tglf_gamma_per_settings.ipynb) | Growth-rate parity, FILTER=0.5 GFTM arms vs GS2 | kbm_hypercube_gamma_parity_f05 |
 | [tglf_gftm_gamma_vs_gs2_gamma_per_settings_filter0](linear/KBM/database/tglf_gftm_gamma_vs_gs2_gamma_per_settings_filter0.ipynb) | The original FILTER=0 five arms, with the user's manual edits (mode 0, per-case scatter) | kbm_hypercube_gamma_parity |
+| [kbm_hornsby_default_gamma_vs_gs2_gamma_four_panels](linear/KBM/database/kbm_hornsby_default_gamma_vs_gs2_gamma_four_panels.ipynb) | Default TGLF/GFTM and labelled optimised stand-ins versus GS2 on kbm_hornsby | kbm_hornsby_default_scatter |
 | [gs2_converged_kbm_count_per_database](linear/KBM/database/gs2_converged_kbm_count_per_database.ipynb) | Converged GS2 KBMs per case in the kbm_free cubes (the paper's 738) | kbm_gs2_population |
 
 ## linear/MTM/mode_structure
