@@ -73,6 +73,16 @@ def test_gs2_layouts(tmp_path, per_sample_ky):
     assert table["extent_basis_angle"].dims == table["extent"].dims and np.isfinite(table["extent_basis_angle"]).all()
 
 
+def test_run_theta_saved_per_ky(tmp_path):
+    """The GS2 hypercubes carry run_theta(sample, ky, theta): same extents as with the shared theta."""
+    scan = oc.load(write_cube(tmp_path, "GS2"))
+    shared = oc.outcomes(scan)["extent_basis_angle"]
+    data = scan.gk_output.data
+    data["eigenfunctions"] = data["eigenfunctions"].expand_dims(ky=data["ky"], axis=1)
+    scan.gk_output.data = data.assign_coords(run_theta=(("sample", "ky", "theta"), np.broadcast_to(THETA, (4, 1, THETA.size))))
+    np.testing.assert_allclose(oc.outcomes(scan)["extent_basis_angle"].isel(ky=0).values, shared.values)
+
+
 def test_gftm_modes_in_gs2_reference_units(tmp_path):
     reference = oc.load(write_cube(tmp_path / "gs2", "GS2"))
     table = oc.outcomes(oc.load(write_cube(tmp_path / "gftm", "GFTM", modes=2), reference=reference.base_pyro))

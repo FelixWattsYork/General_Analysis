@@ -69,10 +69,11 @@ def outcomes(scan):
     axes = [name for name, _ in scan.axes()]
     points = [name for name in axes if name in data.dims and name != "ky"]
     theta = data["run_theta"] if "run_theta" in data.coords else data["theta"]
-    theta = theta.reset_coords(drop=True).broadcast_like(data[points + ["theta"]]).transpose(*points, "theta")
+    theta_dims = [*points, *(["ky"] if "ky" in theta.dims else []), "theta"]  # GS2 hypercubes save run_theta per ky too
+    theta = theta.reset_coords(drop=True).broadcast_like(data[points + ["theta"]]).transpose(*theta_dims)
     values = np.asarray(getattr(theta.data, "magnitude", theta.data), dtype=float)
     basis_angle = np.empty(values.shape)
-    for point in np.ndindex(values.shape[:-1]):
+    for point in np.ndindex(values.shape[:len(points)]):
         index = {name: 0 for name in axes} | dict(zip(points, point))
         if "sample" in scan.joint_axes and len(axes) > 1:
             pyro = scan.sample_pyro(index.pop("sample"), gk_output=xr.Dataset(), **index)
@@ -81,7 +82,7 @@ def outcomes(scan):
             pyro = scan.sample_pyro(flat, gk_output=xr.Dataset())
         basis_angle[point] = FieldLine(pyro).compute_basis_angle(values[point])
     power = data["eigenfunctions_squared"] if "eigenfunctions_squared" in data else abs(data["eigenfunctions"]) ** 2
-    power = power.assign_coords(run_theta=(points + ["theta"], basis_angle))
+    power = power.assign_coords(run_theta=(theta_dims, basis_angle))
     extent_basis_angle = Extent._compute(power, EXTENT_FRACTION)[0].reset_coords(drop=True)
 
     table = data[[name for name in OUTCOMES if name in data]].pint.dequantify()
