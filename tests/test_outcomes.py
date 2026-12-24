@@ -78,8 +78,9 @@ def test_run_theta_saved_per_ky(tmp_path):
     scan = oc.load(write_cube(tmp_path, "GS2"))
     shared = oc.outcomes(scan)["extent_basis_angle"]
     data = scan.gk_output.data
+    data["eigenfunctions"] = data["eigenfunctions"].expand_dims(ky=data["ky"], axis=1)
     scan.gk_output.data = data.assign_coords(run_theta=(("sample", "ky", "theta"), np.broadcast_to(THETA, (4, 1, THETA.size))))
-    np.testing.assert_allclose(oc.outcomes(scan)["extent_basis_angle"].values, shared.values)
+    np.testing.assert_allclose(oc.outcomes(scan)["extent_basis_angle"].isel(ky=0).values, shared.values)
 
 
 def test_gftm_modes_in_gs2_reference_units(tmp_path):
