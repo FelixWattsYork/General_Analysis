@@ -271,6 +271,7 @@ The KBM population and $\gamma$ parity against GS2.
 | [gftm_gamma_vs_nbasis_per_beta_r4](linear/general/plotting/gftm_gamma_vs_nbasis_per_beta_r4.ipynb) | $\beta$ stabilisation and mode type, GFTM and TGLF vs GS2 | beta_stabilisation_f05 |
 | [gftm_over_gs2_bpar_amplitude_ratio_and_apar_amplitude_ratio_vs_ky_per_width_r4](linear/general/plotting/gftm_over_gs2_bpar_amplitude_ratio_and_apar_amplitude_ratio_vs_ky_per_width_r4.ipynb) | $\beta$ stabilisation and mode type, GFTM and TGLF vs GS2 | beta_stabilisation_f05 |
 | [tglf_gftm_gs2_gamma_and_omega_vs_q_and_vs_shat_per_settings_s1_3](linear/general/plotting/tglf_gftm_gs2_gamma_and_omega_vs_q_and_vs_shat_per_settings_s1_3.ipynb) | $\beta$ stabilisation and mode type, GFTM and TGLF vs GS2 | beta_stabilisation_f05 |
+| [tglf_gftm_gs2_gamma_ratio_vs_ky_and_beta_per_case](linear/general/plotting/tglf_gftm_gs2_gamma_ratio_vs_ky_and_beta_per_case.ipynb) | Heatmaps of $\log_{10}(\gamma_\mathrm{code}/\gamma_\mathrm{GS2})$ over ($k_y$, $\beta$), TGLF and GFTM default against hi-res GS2, gridded `scan_beta_kbmnum` (Fusion_PhD-e01m) | gamma_ratio_vs_ky_and_beta |
 
 ## nonlinear
 
