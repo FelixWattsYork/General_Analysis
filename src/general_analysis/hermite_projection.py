@@ -15,16 +15,18 @@ def hermite_functions(x, nbasis):
 def projection_errors(field, basis_angle, widths, nbasis_values):
     """Relative L2 error of a complex field after projection, shape (nbasis_values, widths).
 
-    The first N functions of x = basis_angle / WIDTH; integrals over basis_angle by the trapezoid rule on the given grid.
+    The first N functions of x = basis_angle / WIDTH; norm in basis_angle with trapezoid weights on the given grid.
+    Projected through a QR factorisation: the functions are orthonormal on the line but only to ~1e-2 on an uneven grid at small WIDTH.
     """
     spacing = np.diff(basis_angle)
-    weights = (np.append(spacing, 0) + np.insert(spacing, 0, 0)) / 2
-    field_norm = np.sum(weights * abs(field) ** 2)
+    root_weights = np.sqrt((np.append(spacing, 0) + np.insert(spacing, 0, 0)) / 2)
+    weighted_field = root_weights * field
     errors = np.empty((len(nbasis_values), len(widths)))
     for j, width in enumerate(widths):
-        functions = hermite_functions(basis_angle / width, max(nbasis_values)) / np.sqrt(width)
-        coefficients = functions @ (weights * field)
+        functions = hermite_functions(basis_angle / width, max(nbasis_values))
+        orthonormal = np.linalg.qr((functions * root_weights).T)[0]   # its first N columns span the first N functions
+        coefficients = orthonormal.T @ weighted_field
         for i, nbasis in enumerate(nbasis_values):
-            residual = field - coefficients[:nbasis] @ functions[:nbasis]
-            errors[i, j] = np.sqrt(np.sum(weights * abs(residual) ** 2) / field_norm)
+            residual = weighted_field - orthonormal[:, :nbasis] @ coefficients[:nbasis]
+            errors[i, j] = np.linalg.norm(residual) / np.linalg.norm(weighted_field)
     return errors
