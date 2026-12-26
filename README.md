@@ -7,7 +7,7 @@ real-data example is [growth_rate_comparison.ipynb](notebooks/examples/growth_ra
 
 ## Getting started
 
-From the repository root, with Python 3.14 and uv:
+From the repository root, with Python 3.13 (not 3.14, see pyproject.toml) and uv:
 
 ```sh
 uv sync
